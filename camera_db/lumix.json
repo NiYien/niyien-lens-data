@@ -11,13 +11,113 @@
   "models": {
     "BS1H":    { "sw": 35.6, "pc": 25280000 },
     "BGH1":    { "sw": 35.6, "pc": 11930000 },
-    "S9":      { "sw": 35.6, "pc": 25280000 },
-    "S1M2":    { "sw": 35.6, "pc": 26800000, "braw_sensor_width_px": 6000 },
-    "S1RM2":   { "sw": 35.8, "pc": 45900000, "braw_sensor_width_px": 8144 },
-    "S5M2X":   { "sw": 35.6, "pc": 25280000, "braw_sensor_width_px": 6000 },
-    "S5M2":    { "sw": 35.6, "pc": 25280000, "braw_sensor_width_px": 6000 },
-    "S5":      { "sw": 35.6, "pc": 25280000 },
-    "S1H":     { "sw": 35.6, "pc": 25280000, "braw_sensor_width_px": 6000 },
+    "S9":      { "sw": 35.6, "pc": 25280000,
+      "readout_scans": {
+        "references": [
+          {"id":"fhd_24","pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"scan_size":null,"measured_fps":[24.0],"ms":22}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"fps":[23.976,24],"reference":"fhd_24"}
+        ]
+      },
+      "full_readout_columns": [
+        {"output_size":[3840,2160],"fps":[23.976,24],"column":"4K24"}
+      ]
+    },
+    "S1M2":    { "sw": 35.6, "pc": 26800000, "braw_sensor_width_px": 6000,
+      "readout_scans": {
+        "references": [
+          {"id":"uhd_120","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[120.0],"ms":6.95},
+          {"id":"fhd_60","pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"scan_size":null,"measured_fps":[59.94],"ms":12.12}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[119.88,120],"reference":"uhd_120"},
+          {"pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"fps":[59.94],"reference":"fhd_60"}
+        ]
+      },
+      "full_readout_columns": [
+        {"output_size":[3840,2160],"fps":[59.94],"column":"4K60"},
+        {"output_size":[1920,1080],"fps":[119.88],"column":"1K120"}
+      ]
+    },
+    "S1RM2":   { "sw": 35.8, "pc": 45900000, "braw_sensor_width_px": 8144,
+      "readout_scans": {
+        "references": [
+          {"id":"uhd_full_standard","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[25,29.97],"ms":24.9},
+          {"id":"uhd_full_expanded","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[29.97],"ms":31.7},
+          {"id":"uhd_60","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[50,59.94],"ms":15.4},
+          {"id":"uhd_120","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[100,120],"ms":7.3}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"dr_expansion":false,"fps":[25,29.97],"reference":"uhd_full_standard"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"dr_expansion":true,"fps":[29.97],"reference":"uhd_full_expanded"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[59.94],"reference":"uhd_60"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[119.88,120],"reference":"uhd_120"}
+        ]
+      }
+    },
+    "S5M2X":   { "sw": 35.6, "pc": 25280000, "braw_sensor_width_px": 6000,
+      "readout_scans": {
+        "references": [
+          {"id":"uhd_24","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[24.0],"ms":21.2},
+          {"id":"fhd_24","pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"scan_size":null,"measured_fps":[24.0],"ms":21.4},
+          {"id":"fhd_30","pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"scan_size":null,"measured_fps":[29.97],"ms":21.5}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[23.976,24],"reference":"uhd_24"},
+          {"pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"fps":[23.976,24],"reference":"fhd_24"},
+          {"pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"fps":[29.97],"reference":"fhd_30"}
+        ]
+      },
+      "full_readout_columns": [
+        {"output_size":[3840,2160],"fps":[29.97],"column":"4K30"},
+        {"output_size":[1920,1080],"fps":[59.94],"column":"1K60"},
+        {"output_size":[1920,1080],"fps":[119.88],"column":"1K120"}
+      ]
+    },
+    "S5M2":    { "sw": 35.6, "pc": 25280000, "braw_sensor_width_px": 6000,
+      "full_readout_columns": [
+        {"output_size":[3840,2160],"fps":[23.976,24],"column":"4K24"},
+        {"output_size":[3840,2160],"fps":[29.97],"column":"4K30"}
+      ]
+    },
+    "S5":      { "sw": 35.6, "pc": 25280000,
+      "full_readout_columns": [
+        {"output_size":[1920,1080],"fps":[59.94],"column":"1K60"}
+      ]
+    },
+    "S1H": { "sw": 35.6, "pc": 25280000, "braw_sensor_width_px": 6000,
+      "readout_scans": {
+        "references": [
+          {"id":"c4k_s35","pipeline":"camera_video","output_size":[4096,2160],"crop_mode":2,"scan_size":[4096,2160],"measured_fps":[23.976,59.94],"ms":13.9},
+          {"id":"6k_full","pipeline":"camera_video","output_size":[5952,3968],"crop_mode":1,"scan_size":null,"measured_fps":[23.976],"ms":29.7},
+          {"id":"59k_full24","pipeline":"camera_video","output_size":[5888,3312],"crop_mode":1,"scan_size":null,"measured_fps":[23.976],"ms":24.8},
+          {"id":"59k_full30","pipeline":"camera_video","output_size":[5888,3312],"crop_mode":1,"scan_size":null,"measured_fps":[29.97],"ms":21.0},
+          {"id":"c4k_full24","pipeline":"camera_video","output_size":[4096,2160],"crop_mode":1,"scan_size":null,"measured_fps":[23.976],"ms":24.2},
+          {"id":"c4k_full30","pipeline":"camera_video","output_size":[4096,2160],"crop_mode":1,"scan_size":null,"measured_fps":[29.97],"ms":20.2},
+          {"id":"uhd_full24","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[23.976],"ms":25.7},
+          {"id":"uhd_full30","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[29.97],"ms":21.2}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[4096,2160],"crop_mode":2,"scan_size":null,"fps":[23.976,24,25,29.97,47.952,48,50,59.94],"reference":"c4k_s35"},
+          {"pipeline":"camera_video","output_size":[5952,3968],"crop_mode":1,"scan_size":null,"fps":[23.976,24],"reference":"6k_full"},
+          {"pipeline":"camera_video","output_size":[5888,3312],"crop_mode":1,"scan_size":null,"fps":[23.976,24,25],"reference":"59k_full24"},
+          {"pipeline":"camera_video","output_size":[5888,3312],"crop_mode":1,"scan_size":null,"fps":[29.97],"reference":"59k_full30"},
+          {"pipeline":"camera_video","output_size":[4096,2160],"crop_mode":1,"scan_size":null,"fps":[23.976,24,25],"reference":"c4k_full24"},
+          {"pipeline":"camera_video","output_size":[4096,2160],"crop_mode":1,"scan_size":null,"fps":[29.97],"reference":"c4k_full30"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"fps":[23.976,24,25],"reference":"uhd_full24"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"fps":[29.97],"reference":"uhd_full30"},
+          {"pipeline":"braw","output_size":[4128,2176],"crop_mode":2,"scan_size":[4128,2176],"fps":[23.976,25,29.97,50,59.94],"reference":"c4k_s35"},
+          {"pipeline":"braw","output_size":[3536,2656],"crop_mode":2,"scan_size":[3536,2656],"fps":[23.976,25,29.97,50],"reference":"c4k_s35"}
+        ]
+      },
+      "full_readout_columns": [
+        {"output_size":[1920,1080],"fps":[23.976,24],"column":"1K24"},
+        {"output_size":[1920,1080],"fps":[29.97],"column":"1K30"},
+        {"output_size":[1920,1080],"fps":[59.94],"column":"1K60"},
+        {"output_size":[1920,1080],"fps":[119.88],"column":"1K120"}
+      ]
+    },
     "S1":      { "sw": 35.6, "pc": 25280000 },
     "S1R":     { "sw": 35.6, "pc": 25280000 },
     "G9M2":    { "sw": 17.3, "pc": 26520000 },
@@ -25,17 +125,67 @@
     "G7":      { "sw": 17.3 },
     "G100":    { "sw": 17.3 },
     "GX9":     { "sw": 17.3 },
-    "GX85":    { "sw": 17.3 },
+    "GX85":    { "sw": 17.3,
+      "full_readout_columns": [
+        {"output_size":[3840,2160],"fps":[23.976],"column":"4K24"},
+        {"output_size":[3840,2160],"fps":[29.97],"column":"4K30"},
+        {"output_size":[1920,1080],"fps":[29.97],"column":"1K30"},
+        {"output_size":[1920,1080],"fps":[59.94],"column":"1K60"}
+      ]
+    },
     "G95":     { "sw": 17.3 },
     "G97":     { "sw": 17.3 },
     "G85":     { "sw": 17.3 },
     "D-Lux 8": { "sw": 17.3, "pc": 21000000 },
-    "GH7":     { "sw": 17.3, "pc": 26520000 },
-    "GH6":     { "sw": 17.3, "pc": 26520000 },
+    "GH7":     { "sw": 17.3, "pc": 26520000,
+      "readout_scans": {
+        "references": [
+          {"id":"uhd_60","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[24,29.97,59.94],"ms":13.9},
+          {"id":"uhd_120","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[120.0],"ms":7.4},
+          {"id":"fhd_60","pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"scan_size":null,"measured_fps":[24,29.97,59.94],"ms":13.9},
+          {"id":"fhd_120","pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"scan_size":null,"measured_fps":[120.0],"ms":7.35}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[23.976,24,29.97,59.94],"reference":"uhd_60"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[119.88,120],"reference":"uhd_120"},
+          {"pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"fps":[23.976,24,29.97,59.94],"reference":"fhd_60"},
+          {"pipeline":"camera_video","output_size":[1920,1080],"crop_mode":1,"fps":[119.88,120],"reference":"fhd_120"}
+        ]
+      }
+    },
+    "GH6":     { "sw": 17.3, "pc": 26520000,
+      "readout_scans": {
+        "references": [
+          {"id":"uhd_60","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[23.98,24,29.97,59.94],"ms":13.3},
+          {"id":"uhd_120","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[119.88],"ms":7.3}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[23.976,24,29.97,59.94],"reference":"uhd_60"},
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[119.88,120],"reference":"uhd_120"}
+        ]
+      }
+    },
     "GH5S":    { "sw": 17.3, "pc": 10280000 },
-    "GH5M2":   { "sw": 17.3, "pc": 10280000 },
+    "GH5M2":   { "sw": 17.3, "pc": 10280000,
+      "readout_scans": {
+        "references": [
+          {"id":"uhd_60","pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"scan_size":null,"measured_fps":[24,59.94],"ms":14.6}
+        ],
+        "modes": [
+          {"pipeline":"camera_video","output_size":[3840,2160],"crop_mode":1,"fps":[23.976,24,29.97,59.94],"reference":"uhd_60"}
+        ]
+      },
+      "full_readout_columns": [
+        {"output_size":[4096,2160],"fps":[50],"column":"4K60"}
+      ]
+    },
     "GH5":     { "sw": 17.3, "pc": 10280000 },
-    "GH4":     { "sw": 17.3 },
+    "GH4":     { "sw": 17.3,
+      "full_readout_columns": [
+        {"output_size":[3840,2160],"fps":[23.976,24],"column":"4K24"},
+        {"output_size":[3840,2160],"fps":[29.97],"column":"4K30"}
+      ]
+    },
     "GM5":     { "sw": 17.3 },
     "L10":     { "sw": 17.3 },
     "LX100M2": { "sw": 17.3 },
