@@ -15,11 +15,22 @@
   "readout": {
     "columns": ["8K60","8K30","8K24","4K240","4K120","4K60","4K30","4K24","1K240","1K120","1K60","1K30","1K24"],
     "data": {
+      "E2-F8":  [null, -31.7, -38, null, null, -15.8, -19, -19, null, null, -15.8, -16.8, -16.8],
       "E2-F6":  [null, 20.1, 20.1, null, null, null, 13.4, 13.4, null, null, null, null, null],
       "E2-S6G": [null, null, null, null, null, null, 11.1, 11.1, null, null, null, null, null],
       "E2-M4":  [-12, -12, -12, -12, -12, -12, -12, -12, -12, -12, -12, -12, -12],
       "E2":     [null, null, null, null, null, 11.8, 11.8, 11.8, null, null, 11.8, 11.8, 11.8],
       "E2C":    [null, null, null, null, null, null, 31.3, 36, null, null, null, null, null]
+    },
+    "additional": {
+      "E2-F8": [
+        "RES:8192:3456:-30.4",
+        "RES:6144:3240:-28.5",
+        "RES:5760:3240:-28.5"
+      ]
     }
-  }
+  },
+  "readout_adjust": [
+    { "type": "override_res", "pattern": "RES:" }
+  ]
 }
